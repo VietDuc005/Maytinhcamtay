@@ -1,0 +1,197 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            background: #2c3e50;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            width: 320px;
+            border: 2px solid #34495e;
+        }
+
+        .brand {
+            text-align: center;
+            color: #ecf0f1;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .model {
+            text-align: center;
+            color: #bdc3c7;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .display-container {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .display {
+            background: #0f0f23;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+            padding: 10px;
+            border-radius: 4px;
+            min-height: 80px;
+            position: relative;
+        }
+
+        .mode-indicator {
+            font-size: 10px;
+            color: #888;
+            position: absolute;
+            top: 2px;
+            left: 5px;
+        }
+
+        .result-line {
+            text-align: right;
+            font-size: 18px;
+            margin-top: 20px;
+            min-height: 25px;
+            word-break: break-all;
+        }
+
+        .input-line {
+            text-align: right;
+            font-size: 14px;
+            color: #88ff88;
+            min-height: 20px;
+            word-break: break-all;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: bold;
+            height: 35px;
+            transition: all 0.1s;
+            position: relative;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Màu nút theo từng loại */
+        .btn-number {
+            background: #34495e;
+            color: white;
+        }
+
+        .btn-number:hover {
+            background: #4a6373;
+        }
+
+        .btn-operator {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-operator:hover {
+            background: #c0392b;
+        }
+
+        .btn-function {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-function:hover {
+            background: #2980b9;
+        }
+
+        .btn-special {
+            background: #9b59b6;
+            color: white;
+        }
+
+        .btn-special:hover {
+            background: #8e44ad;
+        }
+
+        .btn-clear {
+            background: #e67e22;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: #d35400;
+        }
+
+        .btn-equals {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-equals:hover {
+            background: #229954;
+        }
+
+        /* Nhãn phụ trên nút */
+        .btn-label {
+            position: absolute;
+            top: 1px;
+            left: 2px;
+            font-size: 7px;
+            color: #bdc3c7;
+        }
+
+        .btn-main {
+            margin-top: 8px;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 8px;
+            color: #bdc3c7;
+        }
+
+        .angle-mode, .memory-status {
+            background: #34495e;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 400px) {
+            .calculator {
+                width: 280px;
+                padding: 15px;
+            }
+            
+            .btn {
+                height: 30px;
+                font-size: 9px;
+            }
+        }

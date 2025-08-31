@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casio fx-580VN X</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="calculator">
+        <div class="brand">CASIO</div>
+        <div class="model">fx-580VN X</div>
+        
+        <div class="display-container">
+            <div class="status-bar">
+                <span class="angle-mode" id="angleMode">DEG</span>
+                <span class="memory-status" id="memoryStatus" style="display: none;">M</span>
+            </div>
+            
+            <div class="display">
+                <div class="mode-indicator" id="modeIndicator">COMP</div>
+                <div class="input-line" id="inputLine"></div>
+                <div class="result-line" id="resultLine">0</div>
+            </div>
+        </div>
+
+        <div class="buttons-grid">
+            <!-- Hàng 1 -->
+            <button class="btn btn-function" onclick="setMode('COMP')">
+                <div class="btn-label">COMP</div>
+                <div class="btn-main">MODE</div>
+            </button>
+            <button class="btn btn-function" onclick="toggleAngleMode()">
+                <div class="btn-label">DEG</div>
+                <div class="btn-main">DRG</div>
+            </button>
+            <button class="btn btn-function" onclick="insertFunction('sin(')">
+                <div class="btn-label">sin⁻¹</div>
+                <div class="btn-main">sin</div>
+            </button>
+            <button class="btn btn-function" onclick="insertFunction('cos(')">
+                <div class="btn-label">cos⁻¹</div>
+                <div class="btn-main">cos</div>
+            </button>
+            <button class="btn btn-function" onclick="insertFunction('tan(')">
+                <div class="btn-label">tan⁻¹</div>
+                <div class="btn-main">tan</div>
+            </button>
+
+            <!-- Hàng 2 -->
+            <button class="btn btn-function" onclick="insertFunction('ln(')">
+                <div class="btn-label">eˣ</div>
+                <div class="btn-main">ln</div>
+            </button>
+            <button class="btn btn-function" onclick="insertFunction('log(')">
+                <div class="btn-label">10ˣ</div>
+                <div class="btn-main">log</div>
+            </button>
+            <button class="btn btn-function" onclick="insertFunction('√(')">
+                <div class="btn-label">x²</div>
+                <div class="btn-main">√</div>
+            </button>
+            <button class="btn btn-function" onclick="insertOperator('^')">
+                <div class="btn-label">ˣ√</div>
+                <div class="btn-main">xʸ</div>
+            </button>
+            <button class="btn btn-function" onclick="insertFunction('1/(')">
+                <div class="btn-label"></div>
+                <div class="btn-main">1/x</div>
+            </button>
+
+            <!-- Hàng 3 -->
+            <button class="btn btn-special" onclick="insertConstant('π')">
+                <div class="btn-label"></div>
+                <div class="btn-main">π</div>
+            </button>
+            <button class="btn btn-special" onclick="insertConstant('e')">
+                <div class="btn-label"></div>
+                <div class="btn-main">e</div>
+            </button>
+            <button class="btn btn-clear" onclick="clearAll()">
+                <div class="btn-label">CA</div>
+                <div class="btn-main">AC</div>
+            </button>
+            <button class="btn btn-clear" onclick="deleteLast()">
+                <div class="btn-label"></div>
+                <div class="btn-main">DEL</div>
+            </button>
+            <button class="btn btn-operator" onclick="insertOperator('/')">
+                <div class="btn-label"></div>
+                <div class="btn-main">÷</div>
+            </button>
+
+            <!-- Hàng 4 -->
+            <button class="btn btn-function" onclick="memoryStore()">
+                <div class="btn-label">RCL</div>
+                <div class="btn-main">STO</div>
+            </button>
+            <button class="btn btn-number" onclick="insertNumber('7')">
+                <div class="btn-label"></div>
+                <div class="btn-main">7</div>
+            </button>
+            <button class="btn btn-number" onclick="insertNumber('8')">
+                <div class="btn-label"></div>
+                <div class="btn-main">8</div>
+            </button>
+            <button class="btn btn-number" onclick="insertNumber('9')">
+                <div class="btn-label"></div>
+                <div class="btn-main">9</div>
+            </button>
+            <button class="btn btn-operator" onclick="insertOperator('*')">
+                <div class="btn-label"></div>
+                <div class="btn-main">×</div>
+            </button>
+
+            <!-- Hàng 5 -->
+            <button class="btn btn-function" onclick="memoryRecall()">
+                <div class="btn-label">STO</div>
+                <div class="btn-main">RCL</div>
+            </button>
+            <button class="btn btn-number" onclick="insertNumber('4')">
+                <div class="btn-label"></div>
+                <div class="btn-main">4</div>
+            </button>
+            <button class="btn btn-number" onclick="insertNumber('5')">
+                <div class="btn-label"></div>
+                <div class="btn-main">5</div>
+            </button>
+            <button class="btn btn-number" onclick="insertNumber('6')">
+                <div class="btn-label"></div>
+                <div class="btn-main">6</div>
+            </button>
+            <button class="btn btn-operator" onclick="insertOperator('-')">
+                <div class="btn-label"></div>
+                <div class="btn-main">-</div>
+            </button>
+
+            <!-- Hàng 6 -->
+            <button class="btn btn-function" onclick="insertOperator('(')">
+                <div class="btn-label">)</div>
+                <div class="btn-main">(</div>
+            </button>
+            <button class="btn btn-number" onclick="insertNumber('1')">
+                <div class="btn-label"></div>
+                <div class="btn-main">1</div>
+            </button>
+            <button class="btn btn-number" onclick="insertNumber('2')">
+                <div class="btn-label"></div>
+                <div class="btn-main">2</div>
+            </button>
+            <button class="btn btn-number" onclick="insertNumber('3')">
+                <div class="btn-label"></div>
+                <div class="btn-main">3</div>
+            </button>
+            <button class="btn btn-operator" onclick="insertOperator('+')">
+                <div class="btn-label"></div>
+                <div class="btn-main">+</div>
+            </button>
+
+            <!-- Hàng 7 -->
+            <button class="btn btn-function" onclick="toggleSign()">
+                <div class="btn-label"></div>
+                <div class="btn-main">(-)</div>
+            </button>
+            <button class="btn btn-number" onclick="insertNumber('0')">
+                <div class="btn-label"></div>
+                <div class="btn-main">0</div>
+            </button>
+            <button class="btn btn-number" onclick="insertNumber('.')">
+                <div class="btn-label"></div>
+                <div class="btn-main">.</div>
+            </button>
+            <button class="btn btn-function" onclick="insertOperator('E')">
+                <div class="btn-label"></div>
+                <div class="btn-main">EXP</div>
+            </button>
+            <button class="btn btn-equals" onclick="calculate()">
+                <div class="btn-label"></div>
+                <div class="btn-main">=</div>
+            </button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
